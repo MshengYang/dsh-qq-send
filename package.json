@@ -1,0 +1,57 @@
+{
+  "name": "dsh-qq-send",
+  "version": "0.1.0",
+  "description": "DSH 插件：通过本机 QQ 客户端界面发送消息、文件、语音（可接远程 TTS）与表情包的 MCP 工具集。仅发送，不读取聊天记录。仅支持 Windows。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "qq",
+    "ntqq",
+    "mcp"
+  ],
+  "license": "MIT",
+  "author": "yangmingsheng",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "win/ui.ps1",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.1.7-rc.1"
+  },
+  "os": [
+    "win32"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/config.test.mjs test/ui-bridge.test.mjs test/send.test.mjs test/stickers.test.mjs test/tts.test.mjs test/index.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

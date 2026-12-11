@@ -1,0 +1,21 @@
+# ============================================================================
+# dsh-qq-send —— DSH bundle patch（插件自带的挂载声明）
+# ============================================================================
+# 装上之后，profile 在 `dsh.profile.bundles` 里列出本包名即生效。
+#
+# ⚠️ loader entry 的 id 必须等于模块导出的 name（'qq-send'），
+#    否则 settings 层不认、Config 里的字段写不进去。
+# ============================================================================
+
+- insert:
+    - id: qq-send
+      name: dsh-qq-send
+      config:
+        psPath: powershell.exe
+        uiTimeoutMs: 30000
+        ttsUrl: ''
+        ttsLang: ja
+        ttsTimeoutMs: 30000
+        ttsMaxChars: 300
+        stickerLimit: 30
+        dataDir: ''
